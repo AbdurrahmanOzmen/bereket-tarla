@@ -1,6 +1,5 @@
-const AD='bereket-v2';
-const DOSYA=['./','manifest.json','icon-192.png','icon-512.png','https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'];
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(AD).then(c=>c.addAll(DOSYA)))});
-self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
-self.addEventListener('fetch',e=>{if(e.request.method!='GET')return;
-e.respondWith(fetch(e.request).then(y=>{if(y.ok||y.type=='opaque'){const k=y.clone();caches.open(AD).then(c=>c.put(e.request,k))}return y}).catch(()=>caches.match(e.request)))});
+const CACHE='bereket-v3';
+const SHELL=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
+self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(SHELL);try{await cache.add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js')}catch(_){}await self.skipWaiting()})())});
+self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const key of await caches.keys())if(key!==CACHE)await caches.delete(key);await self.clients.claim()})())});
+self.addEventListener('fetch',event=>{if(event.request.method!=='GET')return;const url=new URL(event.request.url);if(url.origin!==self.location.origin&& !url.hostname.includes('cdnjs.cloudflare.com'))return;event.respondWith((async()=>{const cached=await caches.match(event.request);try{const fresh=await fetch(event.request);if(fresh.ok||fresh.type==='opaque'){const cache=await caches.open(CACHE);cache.put(event.request,fresh.clone())}return fresh}catch(_){if(cached)return cached;if(event.request.mode==='navigate')return caches.match('./index.html');throw _}})())});

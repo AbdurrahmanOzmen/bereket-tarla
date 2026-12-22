@@ -52,3 +52,24 @@ declare function konfeti(e?: string): void;
     if (!ekran.isConnected) S.son = Date.now();
   }, 500);
 })();
+
+
+// Kayıt biçimi sürümlüdür; anahtar eski sürümle uyumlu kalır.
+interface KayitZarfi<T> {
+  version: 2;
+  updatedAt: number;
+  payload: T;
+}
+
+/** Hazır ekinleri ve hayvan ürünlerini tek kullanıcı eyleminde toplar. */
+function hazirlariTopla(): number {
+  const ekinler = S.alan
+    .map((p, i) => p && p.t <= Date.now() ? i : -1)
+    .filter(i => i >= 0);
+  const hayvanlar = S.hay
+    .map((a, i) => a.t && !a.h && a.t <= Date.now() ? i : -1)
+    .filter(i => i >= 0);
+  ekinler.forEach(i => islem(i, 'bic'));
+  hayvanlar.forEach(i => besle(i));
+  return ekinler.length + hayvanlar.length;
+}
