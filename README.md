@@ -39,3 +39,15 @@ Bu paket, mevcut tek dosyalı Three.js r128 / JavaScript sürümünü geriye dö
 ## Kayıt hakkında
 
 Oyun aynı tarayıcı ve cihazda otomatik kaydeder. Tarayıcı verileri temizlenirse veya başka cihaza geçilirse Ayarlar → İlerleme yedeği bölümünden indirilen JSON yedeğini geri yükleyin. GitHub Pages tek başına cihazlar arası bulut senkronizasyonu sağlamaz.
+
+
+## V4 – Mobil arayüz ve etkileşim düzeltmeleri
+
+- Mobil HUD panelleri kompaktlaştırıldı; sol üst profil/para ve sağ üst kısayollar ayrı satırlara yerleştirildi.
+- Görevler ve harita panelleri başlangıçta kapalıdır; üst düğmelerle açılıp kapatılır. Harita panelinden Ana Çiftlik ve açılmış Kuzey Vadisi hedeflerine gidilebilir.
+- Ekim, hasat, envanter ve inşa pencereleri mobilde alt tarafta sınırlı yükseklikte, kendi içinde kaydırılabilir şekilde düzenlendi.
+- Dokunarak yürüme modu kamera sürüklemesinden ayrıldı; mod açıkken yüzeye dokunma hedef seçer, mod kapalıyken kamera hareketi normal çalışır.
+- Arı kovanlarında uçan arı modelleri, göletlerde hareket eden balık modelleri eklendi.
+- Köprü, ahşap döşemesi ve korkuluklarıyla 3D sahnede kullanılabilir geçiş olarak düzenlendi.
+
+Not: Proje şu an Three.js r128 tabanlı, prosedürel 3D geometri kullanır. GLTF/GLB harici karakter paketi bu sürümde eklenmemiştir.
