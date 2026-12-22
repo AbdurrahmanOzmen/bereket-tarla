@@ -6,6 +6,16 @@ GitHub Pages üzerinde doğrudan yayınlanabilen, Three.js tabanlı Türkçe 3D 
 
 Depodaki dosyaları GitHub Pages kaynağına yükleyin. Derleme adımı gerekmez.
 
+## Görsel tasarım uygulaması – V3
+
+- Konsept görselindeki cam efektli oyun HUD düzeni oyunun gerçek arayüzüne uygulandı.
+- Çiftçi profil rozeti, seviye/XP/para göstergeleri ve görev kartı yenilendi.
+- Mini harita sağ üst bölgesine taşındı; Harita düğmesiyle açılıp kapatılabilir.
+- Alt ekim/hasat/envanter/inşa/yürüme araç çubuğu daha belirgin ve dokunmatik kullanıma uygun hale getirildi.
+- Oyun içi işlem pencereleri küçültülerek ekranı daha az kaplayacak şekilde düzenlendi.
+- Başlangıç kamera kadrajı çiftçi ve ana çiftliği daha yakından gösterecek biçimde ayarlandı.
+- Görevler düğmesi görev panelini açıp kapatır.
+
 ## Yeni sürüm notları
 
 - Modern cam efektli HUD: seviye/XP/para, görev takibi, keşif durumu ve alt hızlı araç çubuğu.

@@ -86,7 +86,20 @@ button{cursor:pointer}
 #bf-interact.show{display:block}#bf-interact strong{color:#ffdf83}
 #bf-map{position:absolute;z-index:8;left:12px;top:75px;width:116px;padding:7px;border-radius:14px;background:rgba(25,53,39,.78);border:1px solid #ffffff44;color:#fff;font-size:10px;backdrop-filter:blur(10px)}#bf-map strong{display:block;margin-bottom:3px}#bf-map span{opacity:.85}
 #bf-toast{position:absolute;z-index:15;left:50%;top:45%;transform:translate(-50%,-50%);background:#1d422eeF;color:white;padding:11px 16px;border-radius:14px;border:1px solid #ffffff55;box-shadow:0 8px 30px #0005;display:none;text-align:center;pointer-events:none}
-@media(max-width:650px){#bf-profile{min-width:116px;padding:7px 9px}#bf-cash{padding:8px 9px;font-size:12px}#bf-topright{top:61px;right:10px}#bf-topright button{min-width:42px;padding:6px!important}#bf-topright button span{display:none}#bf-tasks{top:111px;width:155px;font-size:10px;padding:7px 9px}#bf-map{top:62px;width:94px}#bf-dock{gap:5px}#bf-dock button{min-width:54px;font-size:10px}#bf-interact{bottom:78px}}
+/* Konsept görselindeki oyun HUD'ı: cam paneller, görev kartı ve kompakt etkileşim penceresi */
+#bf-profile{min-width:178px;padding:9px 13px 8px 54px;position:relative;background:linear-gradient(145deg,rgba(28,57,43,.94),rgba(20,39,31,.88));}
+#bf-profile:before{content:'👨‍🌾';position:absolute;left:9px;top:9px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-size:23px;background:linear-gradient(145deg,#ffe39a,#c98b37);border:2px solid #fff4ce;box-shadow:0 2px 8px #0005}
+#bf-profile strong{font-size:13px}#bf-cash{background:linear-gradient(145deg,#276342,#183e2b);border:1px solid #f8d37b;font-size:14px}
+#bf-topright button{background:linear-gradient(145deg,rgba(33,67,49,.95),rgba(19,42,31,.92))!important}
+#bf-tasks{width:min(250px,42vw);background:linear-gradient(145deg,rgba(24,52,40,.94),rgba(16,38,30,.88));box-shadow:0 8px 24px #10231855}
+#bf-map{background:linear-gradient(145deg,rgba(24,52,40,.9),rgba(16,38,30,.82));box-shadow:0 8px 24px #10231855}
+#bf-dock{background:linear-gradient(145deg,rgba(25,49,37,.82),rgba(15,31,25,.76));border-color:#f5d27a88;box-shadow:0 10px 30px #10231877}
+#bf-dock button{min-width:76px;background:linear-gradient(145deg,rgba(45,79,58,.96),rgba(25,51,38,.96))!important}
+#bf-dock button b{font-size:21px}
+#win{width:min(290px,calc(100vw - 28px))!important;max-height:46vh!important;bottom:100px!important;top:auto!important;right:14px!important;padding:9px!important;border-radius:17px!important}
+#mini{left:auto!important;right:12px!important;top:66px!important;width:112px!important;height:84px!important;border-radius:13px!important;z-index:7!important}
+#bf-map{left:12px;top:72px;width:116px}
+@media(max-width:650px){#bf-profile{min-width:116px;padding:7px 9px 7px 43px}#bf-profile:before{left:6px;top:7px;width:30px;height:30px;font-size:19px}#bf-cash{padding:8px 9px;font-size:12px}#bf-topright{top:61px;right:10px}#bf-topright button{min-width:42px;padding:6px!important}#bf-topright button span{display:none}#bf-tasks{top:111px;right:10px;width:155px;font-size:10px;padding:7px 9px}#bf-map{top:62px;left:10px;width:94px}#mini{top:154px!important;right:10px!important;width:94px!important;height:70px!important}#bf-dock{gap:5px}#bf-dock button{min-width:58px;font-size:10px}#bf-interact{bottom:78px}#win{left:10px!important;right:10px!important;bottom:82px!important;width:auto!important;max-height:42vh!important}}
 </style>
 
 </head><body>
@@ -467,7 +480,7 @@ setInterval(ui,400);ui();say('Tarlaya, ağıla, binaya ya da boş çimene dokun 
   make('div','bf-interact','<strong>ETKİLEŞİM</strong><br>Bir nesneye dokunarak işlem yapabilirsin.');make('div','bf-toast','');
   const toast=t=>{const e=document.getElementById('bf-toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2100)};
   let walkMode=false;
-  const action=(a)=>{if(a==='plant'){win='ekin';ui()}else if(a==='harvest'){let n=0;S.alan.forEach((p,i)=>{if(p&&!kal(p.t)){islem(i,'bic');n++}});toast(n?`${n} tarla hasat edildi`:'Hasada hazır ürün yok');ui()}else if(a==='inventory'){win='depo';ui()}else if(a==='build'){win='yapi';ui()}else if(a==='settings'){win='ayar';ui()}else if(a==='tasks'){toast('Görevlerini sağ üstte takip edebilirsin')}else if(a==='map'){toast('Haritada açık bölgeler ve keşif kapıları gösterilir')}else if(a==='move'){walkMode=!walkMode;dock.querySelector('[data-bf="move"]').classList.toggle('active',walkMode);toast(walkMode?'Yürümek istediğin noktaya dokun':'Hedefe dokunma kapatıldı')}};
+  const action=(a)=>{if(a==='plant'){win='ekin';ui()}else if(a==='harvest'){let n=0;S.alan.forEach((p,i)=>{if(p&&!kal(p.t)){islem(i,'bic');n++}});toast(n?`${n} tarla hasat edildi`:'Hasada hazır ürün yok');ui()}else if(a==='inventory'){win='depo';ui()}else if(a==='build'){win='yapi';ui()}else if(a==='settings'){win='ayar';ui()}else if(a==='tasks'){const panel=document.getElementById('bf-tasks');panel.style.display=panel.style.display==='none'?'block':'none'}else if(a==='map'){const map=document.getElementById('mini');map.style.display=map.style.display==='none'?'block':'none';document.getElementById('bf-map').style.display=map.style.display}else if(a==='move'){walkMode=!walkMode;dock.querySelector('[data-bf="move"]').classList.toggle('active',walkMode);toast(walkMode?'Yürümek istediğin noktaya dokun':'Hedefe dokunma kapatıldı')}};
   [top,dock].forEach(root=>root.addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-bf]');if(!b)return;e.preventDefault();e.stopPropagation();action(b.dataset.bf)}));
   // Yeni keşif bölgesi: orman, nehir kıyısı, köy ve değirmen. Kilit Seviye 4.
   const region=grup(38,0);region.name='Kuzey Vadisi';
@@ -496,7 +509,7 @@ river.position.set(38,.035,3);region.add(river);
   region.visible=!!S.kuzey;
   const oldUi=ui;ui=function(){oldUi();const lv=lvl(),need=40*(2*lv-1),xpNow=S.xp-40*(lv-1)**2;document.getElementById('bf-level').textContent=lv;document.getElementById('bf-xptext').textContent=S.xp+' XP';document.getElementById('bf-xpbar').style.width=Math.max(0,Math.min(100,xpNow/need*100))+'%';document.getElementById('bf-money').textContent=S.para;document.getElementById('bf-harvest').textContent=Math.min(5,S.say.hasat||0)+' / 5';document.getElementById('bf-feed').textContent=Math.min(2,S.say.besle||0)+' / 2';document.getElementById('bf-wood').textContent=Math.min(3,S.inv.odun||0)+' / 3';document.getElementById('bf-region').textContent=S.kuzey?'Kuzey Vadisi · Açık':'Kuzey Vadisi · Seviye 4';};
   // Kamerayı daha izometrik bir başlangıç açısına al; mevcut iki parmak kamera kontrolü korunur.
-  aci=.72;uz=38;hx=-2;hz=1;
+  aci=.72;uz=34;hx=-5;hz=4;
   // Dokunarak yürüme modu: boş zemine dokunulduğunda çiftçi hedefe ilerler.
   const originalUp=box.onpointerup;box.addEventListener('pointerup',e=>{if(!walkMode||P.size>1||insa||e.target.closest('#bf-dock,#bf-topright,#win'))return;const r=box.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);const point=ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),new THREE.Vector3());if(point){e.stopImmediatePropagation();git={x:Math.max(-28,Math.min(S.kuzey?52:28,point.x)),z:Math.max(-24,Math.min(24,point.z))};toast('👣 Çiftçi hedefe yürüyor')}} ,true);
   // Eski dünya sürüklemesiyle arayüz çakışmasın.
