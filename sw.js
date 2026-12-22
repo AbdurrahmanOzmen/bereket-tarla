@@ -1,4 +1,4 @@
-const CACHE='bereket-v3';
+const CACHE='bereket-v4';
 const SHELL=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(SHELL);try{await cache.add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js')}catch(_){}await self.skipWaiting()})())});
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const key of await caches.keys())if(key!==CACHE)await caches.delete(key);await self.clients.claim()})())});
