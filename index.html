@@ -245,6 +245,7 @@ body.bf-start-screen #bf-ready-collect,body.bf-start-screen #bf-hud,body.bf-star
 </head><body>
 <div id="hud"></div><div id="c"><div id="msg"></div></div><div id="win" hidden></div><div id="bar"></div><div id="tohum"></div><div id="yan">📱↻<br>Telefonu yan çevir.<br>Dönmezse ekran döndürme kilidini kapat.</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
 const $=i=>document.getElementById(i),box=$('c');
 const U={bugday:['Buğday','🌾',4,0xe8c33a],havuc:['Havuç','🥕',11,0xff8a1f],domates:['Domates','🍅',18,0xe8392b],misir:['Mısır','🌽',30,0xffd21f],ot:['Ot','🌿',1],elma:['Elma','🍎',8,0xd92b2b],portakal:['Portakal','🍊',18,0xff9417],yumurta:['Yumurta','🥚',12],sut:['Süt','🥛',24],yun:['Yün','🧶',36],bal:['Bal','🍯',30],un:['Un','🥡',14],ekmek:['Ekmek','🍞',60],peynir:['Peynir','🧀',80],recel:['Reçel','🫙',55],balik:['Balık','🐟',25],odun:['Odun','🪵',15],tas:['Taş','🪨',20],mobilya:['Mobilya','🪑',130],heykel:['Heykel','🗿',180],pasta:['Pasta','🍰',260],patates:['Patates','🥔',24,0xc9a46a],kabak:['Kabak','🎃',34,0xf08a1d],cilek:['Çilek','🍓',48,0xe0245e],aycicek:['Ayçiçeği','🌻',60,0xffcf10],kecisut:['Keçi sütü','🍼',40],oyum:['Ördek yumurtası','🪺',22],tuy:['Hindi tüyü','🪶',50],msut:['Manda sütü','🪣',55],yogurt:['Yoğurt','🥣',70],kumas:['Kumaş','🧵',110],yag:['Yağ','🌼',240],kaymak:['Kaymak','🧈',150]};
@@ -437,7 +438,7 @@ mat(0x72b83f).map=doku('cim',30);
 const tepeMat=[0x6f9f50,0x7eaa58,0x5f8c49].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:1}));
 for(let i=0;i<13;i++){const a=i/13*Math.PI*2,r=47+(i%3)*3,o=new THREE.Mesh(new THREE.SphereGeometry(1,20,12),tepeMat[i%3]);o.position.set(Math.cos(a)*r,-1.7,Math.sin(a)*r);o.scale.set(13+(i%4)*2,5+(i%3),10+(i%2)*3);o.receiveShadow=true;sc.add(o)}
 const tasMat=new THREE.MeshStandardMaterial({color:0x8d8878,roughness:1});
-for(let i=0;i<85;i++){const a=i*2.399,r=20+(i%9)*1.7,o=new THREE.Mesh(new THREE.DodecahedronGeometry(.25+(i%4)*.09,0),tasMat);o.position.set(Math.cos(a)*r,.12,Math.sin(a)*r);o.scale.y=.55;o.rotation.set(i*.3,i,0);sc.add(o)}
+for(let i=0;i<18;i++){const a=i*2.399,r=20+(i%9)*1.7,o=new THREE.Mesh(new THREE.DodecahedronGeometry(.25+(i%4)*.09,0),tasMat);o.position.set(Math.cos(a)*r,.12,Math.sin(a)*r);o.scale.y=.55;o.rotation.set(i*.3,i,0);sc.add(o)}
 // Bahçe çitleri: ayrı ahşap direk ve yatay kirişlerden oluşur.
 function citit(x,z,w,yon=0){const g=grup(x,z);g.rotation.y=yon;const n=Math.max(2,Math.floor(w/1.6));for(let i=0;i<=n;i++){const q=-w/2+i*w/n;m(CG,0x70421f,g,q,.65,0,.09,1.3,.09);m(SG,0x9a6635,g,q,1.32,0,.12,.12,.12)}for(const y of[.48,1.02])m(BG,0xb17b43,g,0,y,0,w,.11,.12);return g}
 citit(-16,2,15);citit(-16,2,15,Math.PI/2);citit(17,-5,12,Math.PI/2);
@@ -641,7 +642,7 @@ river.position.set(38,.035,3);region.add(river);
   // Kıyı taşları
   for(let i=0;i<38;i++){const x=-16+i*.85;const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.25+(i%4)*.08,0),mat(0x9b9b8c));rock.position.set(x,.2, i%2?-.1:5.8);rock.scale.y=.65;region.add(rock)}
   // Orman ağaçları
-  const forest=[];for(let i=0;i<52;i++){const x=-22+(i*7%44),z=-24+(i*11%48);if(Math.abs(z)<5)continue;const tree=grup(x,z,region);m(CG,0x79502b,tree,0,1,0,.28,2,.28);m(SG,i%3?0x347b38:0x4b9141,tree,0,3,0,1.2,1.5,1.2);m(SG,0x5aa34a,tree,.45,3.35,.2,.8,1,.8);forest.push(tree);tik(tree,()=>{if(!S.odunZaman||Date.now()>S.odunZaman){ekle('odun',2);S.odunZaman=Date.now()+12000;S.xp+=8;degisiklik()}else toast('Bu ağaç biraz dinlensin')})}
+  const forest=[];for(let i=0;i<22;i++){const x=-22+(i*7%44),z=-24+(i*11%48);if(Math.abs(z)<5)continue;const tree=grup(x,z,region);m(CG,0x79502b,tree,0,1,0,.28,2,.28);m(SG,i%3?0x347b38:0x4b9141,tree,0,3,0,1.2,1.5,1.2);m(SG,0x5aa34a,tree,.45,3.35,.2,.8,1,.8);forest.push(tree);tik(tree,()=>{if(!S.odunZaman||Date.now()>S.odunZaman){ekle('odun',2);S.odunZaman=Date.now()+12000;S.xp+=8;degisiklik()}else toast('Bu ağaç biraz dinlensin')})}
   // Köy ve değirmen yapıları
   const village=bina(7,-10,5,4,0xe7c98e,0x9b4b32,()=>{win='komsu';ui()});village.position.x+=38;region.add(village);village.position.x=7; // bina grubu yerel konuma taşındı
   const mill=grup(-7,-10,region);m(BG,0xe8d6ad,mill,0,2,0,4,4,4);m(KG,0x8c4b32,mill,0,4.3,0,4.7,2,4.7);const blades=grup(0,3.2, mill);for(let a=0;a<4;a++){const arm=m(BG,0xf4e5c2,blades,0,0,0,.28,3.5,.22);arm.rotation.z=a*Math.PI/2}tik(mill,()=>{win='atolye';ui()});
@@ -663,7 +664,7 @@ river.position.set(38,.035,3);region.add(river);
   const southPier=grup(8,0,meadow);m(BG,0x8b5a32,southPier,0,.28,7,3.2,.28,5);for(const x of[-1.3,1.3])for(let z=5;z<=9;z+=2)m(CG,0x704522,southPier,x,.05,z,.12,1.1,.12);tik(southPier,()=>{if(balik)return toast('Olta zaten suda');balik=1;toast('🎣 Gölette balık bekliyorsun…');setTimeout(()=>{balik=0;ekle('balik',1+Math.random()*2|0);say_('balik');toast('🐟 Göletten balık yakaladın!')},2200)});
   const southBridge=grup(17,0,meadow);for(const x of[-1.4,1.4])m(BG,0x8b5a32,southBridge,x,.35,0,.28,.28,4.8);for(let z=-2;z<=2;z+=.65)m(BG,0xb77d43,southBridge,0,.52,z,2.9,.12,.52);for(const x of[-1.4,1.4]){for(let z=-2;z<=2;z+=1)m(CG,0x704522,southBridge,x,.95,z,.09,.9,.09);m(BG,0xb17b43,southBridge,x,1.25,0,.1,.12,4.8)}
   // Dense forest with layered canopies, shrubs and collectible timber.
-  const southTrees=[];for(let i=0;i<42;i++){const x=-21+(i*13%42),z=-17+(i*17%34);if(Math.hypot(x-8,z-1)<12||Math.abs(z)<2&&x>12)continue;const tree=grup(x,z,meadow);m(CG,0x79502b,tree,0,1.45,0,.32,2.9,.32);m(SG,i%3?0x347b38:0x4b9141,tree,0,3.5,0,1.65,1.9,1.55);m(SG,0x5ca64b,tree,.55,3.9,.25,1.05,1.2,1.05);for(let j=0;j<3;j++)m(SG,0x3e8738,tree,Math.cos(j*2.1)*.8,2.8,Math.sin(j*2.1)*.7,.75,.8,.75);southTrees.push(tree);if(i%4===0)tik(tree,topla('odun',2,18))}
+  const southTrees=[];for(let i=0;i<16;i++){const x=-21+(i*13%42),z=-17+(i*17%34);if(Math.hypot(x-8,z-1)<12||Math.abs(z)<2&&x>12)continue;const tree=grup(x,z,meadow);m(CG,0x79502b,tree,0,1.45,0,.32,2.9,.32);m(SG,i%3?0x347b38:0x4b9141,tree,0,3.5,0,1.65,1.9,1.55);m(SG,0x5ca64b,tree,.55,3.9,.25,1.05,1.2,1.05);for(let j=0;j<3;j++)m(SG,0x3e8738,tree,Math.cos(j*2.1)*.8,2.8,Math.sin(j*2.1)*.7,.75,.8,.75);southTrees.push(tree);if(i%4===0)tik(tree,topla('odun',2,18))}
   // Orchard, cottage, market stand and flower beds make the destination visibly different.
   const southOrchard=grup(-12,8,meadow);for(let i=0;i<8;i++){const x=(i%4-1.5)*2.8,z=(i/4|0)*3.8;const tree=grup(x,z,southOrchard);m(CG,0x80502a,tree,0,1.15,0,.24,2.3,.24);m(SG,0x4c923c,tree,0,2.8,0,1.05,1.15,1.05);for(let j=0;j<5;j++)m(SG,0xe94a38,tree,Math.cos(j*1.25)*.72,2.8+Math.sin(j*2)*.25,Math.sin(j*1.25)*.72,.16);tik(tree,()=>{if(lvl()<3)return toast('🍎 Bahçe toplamak için Seviye 3 gerekli');if(!S.southFruit||Date.now()>S.southFruit){ekle('elma',2);S.southFruit=Date.now()+16000}else toast('Meyveler yeniden olgunlaşıyor')})}
   const southCabin=bina(-17,-7,5,4,0xe6c58d,0x8b4930,()=>{win='komsu';ui()});southCabin.position.set(-17,0,-7);meadow.add(southCabin);
@@ -742,6 +743,20 @@ river.position.set(38,.035,3);region.add(river);
         if (!ekran.isConnected)
             S.son = Date.now();
     }, 500);
+// GLB varlıkları: yeni bölgelerde yapı cephelerini kapatmayan kontrollü çevre yerleşimi.
+  if (THREE.GLTFLoader) {
+    const glbLoader = new THREE.GLTFLoader();
+    const loadGLB = (file, position, scale=1, parent=sc) => glbLoader.load('assets/'+file+'.glb', gltf => {
+      const model=gltf.scene; model.position.set(position[0],position[1]||0,position[2]); model.scale.setScalar(scale);
+      model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}}); parent.add(model);
+    }, undefined, err=>console.warn('GLB yüklenemedi:',file,err));
+    // Ağaçlar yapı, geçit, iskele ve ana yürüyüş akslarından uzak; seyrek orman kümeleri.
+    [[-67,0,12],[-61,0,24],[-55,0,42],[-35,0,48],[-20,0,51],[4,0,51],[25,0,48],[49,0,42],[65,0,25],[70,0,-12]].forEach(p=>loadGLB('tree_stylized',p,1.05,meadow));
+    [[-18,0,-24],[-12,0,-27],[15,0,-25],[21,0,-21],[-20,0,24],[22,0,25]].forEach(p=>loadGLB('tree_stylized',p,.95,region));
+    loadGLB('barn_stylized',[-25,0,-10],.85,meadow);
+    [[-30,0,7],[-25,0,15],[26,0,16],[31,0,10]].forEach(p=>loadGLB('rock_stylized',p,.8,meadow));
+  }
+  
 })();
 window.addEventListener('pagehide',()=>kaydet(true));window.addEventListener('beforeunload',()=>kaydet(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)kaydet(true)});setInterval(()=>{if(saveDirty)kaydet(true)},8000);
 </script><script>
