@@ -365,6 +365,53 @@ yagmur.visible=yagis();if(yagmur.visible){for(let i=1;i<2400;i+=3){yp[i]-=mev()=
 cam.position.set(hx+Math.sin(aci)*uz*.65,uz*.7,hz+Math.cos(aci)*uz*.65);cam.lookAt(hx,0,hz);R.render(sc,cam)});
 try{if(!localStorage.getItem('ogretici')){const A_=['Boş tarlaya dokun, ekin seç. Sürükleyerek çok tarla ekebilirsin.','Balon çıkan ürüne dokunup topla. Ambardan sat.','Ağıl zeminine dokunup hayvan al; boş çimene dokunup yapı kur.','Ormandan odun, madenden taş topla. İki parmakla yakınlaştır.'];let n=0;const d=document.createElement('button');d.style.cssText='position:fixed;left:15%;right:15%;bottom:16px;z-index:8;white-space:normal';const g=()=>d.textContent=A_[n]+' (dokun ▶)';d.onclick=()=>{if(++n<A_.length)g();else{d.remove();localStorage.setItem('ogretici',1)}};g();document.body.appendChild(d)}}catch(e){}
 setInterval(ui,400);ui();say('Tarlaya, ağıla, binaya ya da boş çimene dokun 👆');
+</script>
+<script>
+"use strict";
+(() => {
+    const el = (tag, css, html = '') => {
+        const e = document.createElement(tag);
+        e.style.cssText = css;
+        e.innerHTML = html;
+        return e;
+    };
+    // Açılış ekranı ve yokluk ödülü (dakikada 2, en çok 300)
+    const dakika = S.son ? Math.floor((Date.now() - S.son) / 60000) : 0;
+    const odul = Math.min(300, dakika * 2);
+    const ekran = el('div', 'position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;color:#fff;text-align:center;background:linear-gradient(#8fd0ff,#6db44a 60%,#6b4121)', `<div style="font-size:42px;font-weight:800;text-shadow:0 3px 8px #0008">🌻 Bereket Çiftliği</div>
+     <div>⭐ Seviye ${lvl()} · 💰 ${S.para}</div>${odul ? `<div>🎁 Sen yokken çiftlik ${odul}💰 kazandı</div>` : ''}`);
+    const oyna = el('button', 'font-size:22px;padding:10px 46px', '▶ Oyna');
+    oyna.onclick = () => {
+        S.para += odul;
+        ekran.remove();
+        if (odul) {
+            konfeti('💰');
+            ses.para();
+        }
+        ui();
+    };
+    ekran.appendChild(oyna);
+    document.body.appendChild(ekran);
+    // Hazır olanları tek dokunuşla topla
+    const hazirEkin = () => S.alan.map((p, i) => (p && p.t <= Date.now() ? i : -1)).filter(i => i >= 0);
+    const hazirHayvan = () => S.hay.map((a, i) => (a.t && !a.h && a.t <= Date.now() ? i : -1)).filter(i => i >= 0);
+    const topla = el('button', 'position:absolute;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:4;display:none');
+    topla.onclick = () => {
+        var _a;
+        hazirEkin().forEach(i => islem(i, 'bic'));
+        hazirHayvan().forEach(i => besle(i));
+        (_a = navigator.vibrate) === null || _a === void 0 ? void 0 : _a.call(navigator, 30);
+        ui();
+    };
+    document.body.appendChild(topla);
+    setInterval(() => {
+        const n = hazirEkin().length + hazirHayvan().length;
+        topla.style.display = n > 2 ? 'block' : 'none';
+        topla.textContent = `🧺 Hepsini topla (${n})`;
+        if (!ekran.isConnected)
+            S.son = Date.now();
+    }, 500);
+})();
 </script><script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 (()=>{if(matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone)return;
