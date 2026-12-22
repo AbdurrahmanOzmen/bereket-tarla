@@ -746,7 +746,7 @@ river.position.set(38,.035,3);region.add(river);
 // GLB varlıkları: yeni bölgelerde yapı cephelerini kapatmayan kontrollü çevre yerleşimi.
   if (THREE.GLTFLoader) {
     const glbLoader = new THREE.GLTFLoader();
-    const loadGLB = (file, position, scale=1, parent=sc) => glbLoader.load('assets/'+file+'.glb', gltf => {
+    const loadGLB = (file, position, scale=1, parent=sc) => glbLoader.load(file+'.glb', gltf => {
       const model=gltf.scene; model.position.set(position[0],position[1]||0,position[2]); model.scale.setScalar(scale);
       model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}}); parent.add(model);
       if(['cow_stylized','sheep_stylized','chicken_stylized','horse_stylized'].includes(file)){
