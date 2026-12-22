@@ -1,8 +1,8 @@
-# Bereket Çiftliği – V5
+# Bereket Çiftliği – V6
 
 Three.js r128 tabanlı, Türkçe 3D çiftlik ve yaşam simülasyonu. GitHub Pages üzerinde derleme gerektirmeden yayınlanır.
 
-## V5 – Arayüz, kayıt, manej ve dünya genişletmesi
+## V6 – Açılış ekranı, gerçek bölge geçişleri ve dünya genişletmesi
 
 - Üst sol profil/para ve üst sağ görev/harita/ayarlar alanları ayrı güvenli bölgelere yerleştirildi; mobilde sıkıştırıldı.
 - Eski HUD, eski hedef düğmesi ve kayıt rozeti gibi üst üste binen arayüz katmanları gizlendi.
@@ -22,3 +22,15 @@ Three.js r128 tabanlı, Türkçe 3D çiftlik ve yaşam simülasyonu. GitHub Page
 ## Teknik kapsam
 
 Bu V5, mevcut tek HTML/JavaScript ve Three.js projesini geliştirir. At ve çevre modelleri prosedürel Three.js geometrileridir; harici GLB/GLTF varlık paketi veya gerçek fizik motoru eklenmiş değildir.
+
+
+## V6 değişiklikleri
+
+- Açılış ekranında Oyna'ya basılana kadar ekim/hasat/inşa araç çubuğu, HUD, görev ve harita panelleri tamamen gizlenir.
+- Mobil ve masaüstü HUD yeniden dengelendi; üst köşeler ve alt araç çubuğu daha küçük güvenli alanlarda tutulur.
+- Keşif haritasındaki bölge seçimleri paneli kapatıp kamerayı ve çiftçi hedefini gerçek bölge koordinatlarına taşır; ekranda bölge tanıtımı görünür.
+- Kuzey Vadisi Seviye 4'te otomatik açılır; eski kayıtlardaki eksik kilit bayrağı veya ek para talebi oyuncuyu engellemez.
+- Dünya zemini ve hareket sınırları büyütüldü. Güney Çayırı geniş gölet, dere, şelale, balık iskelesi, görünür yüzen balıklar, köprü, yoğun orman, meyve bahçesi, kulübe ve pazar alanı içerir.
+- Kuzey Vadisi genişletildi; nehir, köprü, orman, köy, değirmen, taş ocağı ve meyve bahçesi aynı keşif alanında bulunur.
+- Service worker önbelleği V6 olarak yenilendi.
+
