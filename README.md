@@ -34,3 +34,13 @@ Bu V5, mevcut tek HTML/JavaScript ve Three.js projesini geliştirir. At ve çevr
 - Kuzey Vadisi genişletildi; nehir, köprü, orman, köy, değirmen, taş ocağı ve meyve bahçesi aynı keşif alanında bulunur.
 - Service worker önbelleği V6 olarak yenilendi.
 
+
+
+## Güncelleme – 24.12.2026
+- Ufuk tepeleri oynanabilir alanın dışına taşındı; kuzey/güney görüşü açıldı.
+- Ana çiftliğe gölet, dere kıvrımı, sazlık, kıyı taşları ve balık tutulabilen iskele eklendi.
+- Görevler için tamamlandı durumu, günlük ödül ve doğru hayvan besleme/odun sayacı eklendi.
+- Kümes ve ahır tabanları genişletildi; hayvanlar daha düzenli aralıklarla yerleştiriliyor.
+- Tavuk modeline kanat katmanları, kuyruk tüyleri, ibik, sakal ve ayak detayları eklendi.
+- Yol üzerinde yürüme hızı artırıldı; inşa edilen köprüler geçiş, korkuluklar bariyer işlevi görüyor.
+- Kayıt merkezi, elle düzenlenmiş oyun verisini geri yüklemeye yarayan metin içe aktarma özelliğinden arındırıldı. Yerel kayıt otomatik sürer; cihazlar arası güvenli kayıt için sunucu tarafı kimlik doğrulama ve veritabanı gerekir.

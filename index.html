@@ -33,6 +33,10 @@ body{display:block;position:relative;overflow:hidden}
 #bar{display:none!important}#tohum{right:8px}#win{right:8px}
 #win div>span:first-child::first-letter{font-size:26px}#mini{position:absolute;left:8px;top:54px;z-index:3;border:2px solid #fff;border-radius:10px}
 #gb{position:absolute;left:112px;top:54px;z-index:3;text-align:left;max-width:55%;white-space:normal}#msg{top:104px!important}
+
+#bf-tasks .task.complete{background:rgba(113,190,88,.22);border-radius:7px;padding:4px 6px;margin:2px -6px;color:#e5ffd7}
+#bf-tasks .task.complete span:last-child{color:#baff91;font-weight:900}
+#bf-tasks .task:not(.complete) span:last-child{color:#ffe08a}
 </style><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet"><style>
 body,button{font-family:'Baloo 2',system-ui,sans-serif}
 button{border:0;border-radius:14px;background:linear-gradient(#ffe58a,#f6b72f);box-shadow:0 4px 0 #a86a12,0 6px 12px #0004,inset 0 1px 0 #fff9;color:#4a2a05;font-weight:800;transition:transform .08s}
@@ -280,13 +284,13 @@ function nota(f,t=.15,tip='triangle',gec=0,son=f){if(!AC||(tip=='sine'&&t>.5?!A.
 const ses={al:()=>{nota(520);nota(780,.15,'triangle',.07)},ek:()=>nota(220,.12,'sine',0,90),para:()=>{nota(988);nota(1319,.2,'triangle',.08)},tavuk:()=>{nota(700,.09,'square',0,450);nota(700,.09,'square',.13,450)},inek:()=>nota(150,.9,'sawtooth',0,105),kuzu:()=>[0,.1,.2,.3].forEach((d,i)=>nota(i%2?420:370,.1,'sawtooth',d))};
 ses.ordek=ses.hindi=ses.tavuk;ses.keci=ses.kuzu;ses.manda=ses.inek;
 const say=m=>{$('msg').textContent=m;clearTimeout(mt);mt=setTimeout(()=>$('msg').textContent='',1500)};
-const ekle=(k,n)=>{S.inv[k]=stok(k)+n;(S.alb=S.alb||{})[k]=1;S.xp+=n;say(`+${n} ${U[k][0]} ${U[k][1]}`);ses.al()};
+const ekle=(k,n)=>{S.inv[k]=stok(k)+n;(S.alb=S.alb||{})[k]=1;S.xp+=n;if(k==='odun'){S.say=S.say||{};S.say.odun=(S.say.odun||0)+n;S.dailyProgress=S.dailyProgress||{date:new Date().toDateString(),hasat:0,besle:0,odun:0};if(S.dailyProgress.date!==new Date().toDateString())S.dailyProgress={date:new Date().toDateString(),hasat:0,besle:0,odun:0};S.dailyProgress.odun+=n}degisiklik();say(`+${n} ${U[k][0]} ${U[k][1]}`);ses.al()};
 
 const A=S.ayar=Object.assign({ses:5,hiz:2,muzik:1,efekt:1,don:1,golge:1,mev:0,vakit:0,hava:0},S.ayar);
 const KILIT={patates:2,kabak:3,cilek:4,aycicek:5,heykel:3,pasta:4},lvl=()=>1+Math.floor(Math.sqrt(S.xp/40));
 U.pamuk=['Pamuk','☁️',22,0xf2f0e8];E.pamuk=[16,95];KILIT.pamuk=3;
 const gn=()=>Math.floor(now()/120000),mev=()=>A.mev,yagis=()=>A.hava==1,fiyat=k=>Math.round(U[k][2]*(1+.25*Math.sin(gn()+k.charCodeAt(0)))*(1+.1*(S.amb||0)));
-S.say=S.say||{};const say_=(k,n=1)=>{S.say[k]=(S.say[k]||0)+n;const d=new Date().toDateString();if(!S.g||S.g.d!=d)S.g={d,n:0};if(k=='hasat')S.g.n++};say_('x',0);
+S.say=S.say||{};const say_=(k,n=1)=>{S.say[k]=(S.say[k]||0)+n;const d=new Date().toDateString();if(!S.g||S.g.d!=d)S.g={d,n:0};if(k=='hasat')S.g.n++;S.dailyProgress=S.dailyProgress||{date:d,hasat:0,besle:0,odun:0};if(S.dailyProgress.date!==d)S.dailyProgress={date:d,hasat:0,besle:0,odun:0};if(k==='hasat')S.dailyProgress.hasat+=n};say_('x',0);
 const TR={un:[{bugday:2},20],ekmek:[{un:1,yumurta:1},40],peynir:[{sut:2},45],recel:[{elma:3},40],yogurt:[{sut:2},50],kumas:[{yun:2},60],yag:[{aycicek:3},80],kaymak:[{msut:2},70],pasta:[{un:1,oyum:1,cilek:1},90],mobilya:[{odun:4},60],heykel:[{tas:4},90]};S.is=S.is||[];
 const BS=[['hasat',20,'Çiftçi'],['hasat',200,'Usta çiftçi'],['sat',50,'Tüccar'],['balik',10,'Balıkçı']];
 const mobil=matchMedia('(max-width: 760px), (pointer: coarse)').matches;const R=new THREE.WebGLRenderer({antialias:!mobil, powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,mobil?1.35:1.8));R.shadowMap.enabled=true;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.shadowMap.type=THREE.PCFSoftShadowMap;box.appendChild(R.domElement);
@@ -334,7 +338,19 @@ function hayvanModel(k,v){const kus=KUM(k),P=(...q)=>pm(v,...q),renk={inek:0xfff
 for(const [x,z] of[[-.45,-.28],[-.45,.28],[.4,-.28],[.4,.28]])P(KAP,kus?0xff9d1e:k=='kuzu'?0x6b5348:renk,kus?x*.35:x,.28,kus?z*.6:z,kus?.07:.17,.22,kus?.07:.17);
 P(SG,renk,-.1,.92,0,.82,.66,.66);P(SG,yuz,.65,1.45,0,.56,.54,.56);
 for(const z of[-.22,.22]){P(SG,0x1d1614,1.14,1.55,z,.07,.11,.09);P(SG,0xffffff,1.2,1.6,z+.02,.028);P(SG,0xff8f98,1.08,1.34,z*1.7,.07,.08,.11)}
-if(kus){P(KG,0xff9d1e,1.3,1.38,0,.14,.32,k=='ordek'?.3:.14).rotation.z=-Math.PI/2;for(const z of[-.6,.6])P(SG,renk,-.15,.98,z,.45,.3,.14);
+if(kus){
+ if(k=='tavuk'){
+  // Layered feather wings and a fuller, natural tail silhouette.
+  for(const side of[-1,1]){
+   P(SG,0xf1eee5,-.12,1.05,side*.48,.48,.27,.12).rotation.x=side*.16;
+   for(let f=0;f<3;f++)P(SG,[0xe9e4d8,0xfaf8ef,0xd9d1c3][f],-.28-f*.13,1.02+f*.06,side*(.53+f*.025),.25,.12,.07).rotation.z=-.18;
+  }
+  for(let f=0;f<4;f++){const feather=P(SG,0xf4f0e8,-.88-f*.12,1.38+f*.12,(f-1.5)*.13,.18,.42,.11);feather.rotation.z=-.65;}
+  P(SG,0xe53d36,.82,2.08,0,.12,.25,.12);
+  P(SG,0xd92d32,1.02,1.15,0,.09,.18,.08);
+  for(const z of[-.17,.17]){P(CG,0xffa51f,.05,.12,z,.045,.22,.045);P(CG,0xffa51f,.2,.07,z,.13,.045,.07);}
+ }
+ P(KG,0xff9d1e,1.3,1.38,0,.14,.32,k=='ordek'?.3:.14).rotation.z=-Math.PI/2;for(const z of[-.6,.6])P(SG,renk,-.15,.98,z,.45,.3,.14);
 if(k=='tavuk')for(let i=0;i<3;i++)P(SG,0xff4a3d,.82-i*.17,2-i*.03,0,.12,.15,.1);if(k=='hindi'){for(let i=-3;i<4;i++)P(SG,i%2?0xc4542c:0xf0b040,-.85,1.35+Math.cos(i*.45)*.35,i*.22,.08,.45,.16);P(SG,0xe8453a,1.2,1.15,0,.08,.18,.1)}else P(SG,renk,-.85,1.15,0,.28,.2,.25)}
 else{P(SG,{inek:0xffb6b0,manda:0x8d8088,kuzu:0xf3d2b8,keci:0xefe0c4}[k],1.13,1.28,0,.22,.2,.33);for(const z of[-.09,.09])P(SG,0x6b3a3a,1.34,1.3,z,.035);
 for(const z of[-.62,.62])P(SG,k=='inek'?0x2e2622:yuz,.55,1.65,z,.14,.11,.28).rotation.x=z*.6;P(SG,0x4a3428,-.98,.85,0,.13,.22,.13);
@@ -344,8 +360,18 @@ if(k!='kuzu')for(const z of[-.3,.3])P(KG,0xf0dfae,.55,2.05,z,.1,k=='inek'?.3:.55
 let hayvan=[];
 const hazir_=a=>a.t&&!a.h&&!kal(a.t),ac_=a=>!a.t&&!a.h;
 function topluDokun(i){const a=S.hay[i];if(hazir_(a))S.hay.forEach((b,j)=>{if(b.k==a.k&&hazir_(b))besle(j)});else if(ac_(a)&&stok(H[a.k][1])>=H[a.k][2])S.hay.forEach((b,j)=>{if(b.k==a.k&&ac_(b)&&stok(H[b.k][1])>=H[b.k][2])besle(j)});else besle(i)}
-function hayvanKur(){while(hayvan.length<S.hay.length){const i=hayvan.length,k=S.hay[i].k,kum=KUM(k),j=S.hay.slice(0,i).filter(a=>KUM(a.k)==kum).length,g=grup(4.5+j%4*1.9,(kum?-6:2)+(j/4|0)*1.8),v=grup(0,0,g);hayvanModel(k,v);const u=m(SG,0xffd21f,g,0,2.5,0,.22);tik(g,()=>topluDokun(i));hayvan.push({g,v,u,bx:g.position.x})}}
-function besle(i){const a=S.hay[i],h=H[a.k],ad=U[h[3]][0];if(a.h){if(S.para<30)return say('Veteriner 30💰');S.para-=30;a.h=0;return say('🩺 İyileşti')}if(a.t){if(!kal(a.t)){ekle(h[3],1);a.t=0}else say(`${ad}: ${kal(a.t)} sn`)}else if(stok(h[1])>=h[2]){S.inv[h[1]]-=h[2];a.t=now()+h[4]*1000*(1-.15*((S.bar||{})[KUM(a.k)?'kumes':'ahir']||0));ses[a.k]();say('Beslendi ❤️')}else say(`${h[2]} ${U[h[1]][0]} gerekli`)}
+function hayvanKur(){
+while(hayvan.length<S.hay.length){
+ const i=hayvan.length,k=S.hay[i].k,kum=KUM(k);
+ const same=S.hay.slice(0,i).filter(a=>KUM(a.k)==kum).length;
+ const col=same%3,row=Math.floor(same/3);
+ const cx=kum?7.5:6.75,cz=kum?-4.5:3.5;
+ const g=grup(cx+(col-1)*2.45,cz+(row-0.5)*2.35),v=grup(0,0,g);
+ hayvanModel(k,v);
+ const u=m(SG,0xffd21f,g,0,2.5,0,.22);tik(g,()=>topluDokun(i));
+ hayvan.push({g,v,u,bx:g.position.x});
+}}
+function besle(i){const a=S.hay[i],h=H[a.k],ad=U[h[3]][0];if(a.h){if(S.para<30)return say('Veteriner 30💰');S.para-=30;a.h=0;return say('🩺 İyileşti')}if(a.t){if(!kal(a.t)){ekle(h[3],1);a.t=0}else say(`${ad}: ${kal(a.t)} sn`)}else if(stok(h[1])>=h[2]){S.inv[h[1]]-=h[2];S.say=S.say||{};S.say.besle=(S.say.besle||0)+1;S.dailyProgress=S.dailyProgress||{date:new Date().toDateString(),hasat:0,besle:0,odun:0};if(S.dailyProgress.date!==new Date().toDateString())S.dailyProgress={date:new Date().toDateString(),hasat:0,besle:0,odun:0};S.dailyProgress.besle++;a.t=now()+h[4]*1000*(1-.15*((S.bar||{})[KUM(a.k)?'kumes':'ahir']||0));ses[a.k]();degisiklik();say('Beslendi ❤️')}else say(`${h[2]} ${U[h[1]][0]} gerekli`)}
 
 // çevre
 const AGAC=[],agacEkle=g=>{g.updateWorldMatrix(true,false);const p=new THREE.Vector3().setFromMatrixPosition(g.matrixWorld),key=Math.round(p.x)+','+Math.round(p.z);g.userData.key=key;if((S.kesik||[]).includes(key))agacSil(g);else AGAC.push(g)};
@@ -369,12 +395,12 @@ if(y.k=='kule'){for(const x of[-.7,.7])for(const z of[-.7,.7])B(0x777777,x,1.5,z
 if(y.k=='samanlik'){B(0x9a5a30,0,.9,0,2.8,1.8,2);B(0xd9b445,0,2.1,0,2.4,.8,1.7);B(0x6e2a20,0,2.8,0,3.2,.2,2.4)}
 if(y.k=='garaj'){B(0x8d99a3,0,1.3,-.6,3.2,2.6,1.4);B(0x6e2a20,0,2.8,0,3.6,.2,2.8);B(0x2e8b35,0,.9,.6,1.2,.8,1.6);for(const x of[-.8,.8])m(CG,0x222222,g,x,.5,1,.5,.3,.5).rotation.z=Math.PI/2}
 if(GL[y.k])tik(g,()=>{const [u,sn,n=1]=GL[y.k];if(kal(y.t||0)){if(y.k=='kovan')win='kovan';return say(`Hazır olmasına ${kal(y.t)} sn`)};y.t=now()+sn*1000;if(u){ekle(u,u=='bal'?n+(S.ari||0):n);if(u=='balik')say_('balik')}else{S.para+=n;say('+'+n+' 💰');ses.para()}});
-if(y.k=='yol')B(0xb59a72,0,.08,0,2,.14,2);
-if(y.k=='kopru'){B(0x9a6a40,0,.5,0,3.4,.2,1.8);for(const z of[-.85,.85]){B(0x7b4a25,0,1.1,z,3.4,.12,.12);for(const x of[-1.5,0,1.5])B(0x7b4a25,x,.7,z,.15,1,.15)}}
+if(y.k=='yol'){B(0xb59a72,0,.08,0,2,.14,2);tik(g,()=>toast('🛣️ Yol üzerinde yürüyüş hızın artar'))}
+if(y.k=='kopru'){B(0x9a6a40,0,.5,0,3.4,.2,1.8);for(const z of[-.85,.85]){B(0x7b4a25,0,1.1,z,3.4,.12,.12);for(const x of[-1.5,0,1.5])B(0x7b4a25,x,.7,z,.15,1,.15)}tik(g,()=>{const dx=ciftci.position.x-y.x,dz=ciftci.position.z-y.z;const side=dx*Math.sin(y.r||0)+dz*Math.cos(y.r||0);ciftci.position.set(y.x+(side>=0?-1:1)*Math.sin(y.r||0)*3,0,y.z+(side>=0?-1:1)*Math.cos(y.r||0)*3);hx=ciftci.position.x;hz=ciftci.position.z;git={x:hx,z:hz};toast('🌉 Köprüden karşıya geçtin')})}
 if(y.k=='cicek'){B(0x6b4121,0,.2,0,2,.4,2);for(let j=0;j<9;j++)m(SG,[0xff5d8f,0xffd84d,0xb06cff][j%3],g,(j%3-1)*.6,.65,((j/3|0)-1)*.6,.25)}
 if(y.k=='cit'){for(const x of[-1,0,1])B(0xd9b27a,x,.6,0,.2,1.2,.2);B(0xb98a55,0,.9,0,2.2,.15,.1)}
 if(y.k=='saman')m(CG,0xd9b445,g,0,.8,0,.8,1.6,.8).rotation.z=Math.PI/2;
-if(y.k=='korkuluk'){B(0x7b4a25,0,1,0,.15,2,.15);B(0x3b6fb5,0,1.5,0,1.6,.6,.3);m(SG,0xe8c98a,g,0,2.2,0,.4);m(KG,0x8a5a22,g,0,2.7,0,.6,.5,.6)}
+if(y.k=='korkuluk'){B(0x7b4a25,0,1,0,.15,2,.15);B(0x3b6fb5,0,1.5,0,1.6,.6,.3);m(SG,0xe8c98a,g,0,2.2,0,.4);m(KG,0x8a5a22,g,0,2.7,0,.6,.5,.6);tik(g,()=>toast('🛡️ Korkuluk güvenlik bariyeridir; çiftçinin geçişini engeller.'))}
 if(y.k=='kuyu'){m(CG,0x9a9a92,g,0,.5,0,1,1,1);m(CG,0x3d9bd6,g,0,1.02,0,.75,.05,.75);for(const x of[-.9,.9])B(0x7b4a25,x,1.5,0,.15,2,.15);m(KG,0xa8432f,g,0,3,0,1.6,1,1.2)}
 if(y.k=='kovan'){for(let j=0;j<3;j++)B(j%2?0xf0b52e:0xffd666,0,.4+j*.5,0,1.2,.45,1.2);B(0x6e2a20,0,1.9,0,1.5,.2,1.5);for(let j=0;j<4;j++){const bee=grup(0,0,g);const body=m(new THREE.SphereGeometry(.10,10,8),0xf4bd32,bee,0,0,0,.8,.65,1.25);body.material=mat(0xf4bd32);const stripe=m(new THREE.BoxGeometry(.05,.13,.18),0x382719,bee,.025,0,.015);const wing1=m(new THREE.SphereGeometry(.07,8,6),0xeaf7ff,bee,-.06,.1,-.08,.7,.25,1.2);wing1.material=mat(0xeaf7ff);wing1.material.transparent=true;wing1.material.opacity=.72;beeActors.push({g:bee,home:{x:(j-1.5)*.22,y:1.7+(j%2)*.3,z:0},phase:j*1.7})}}
 if(y.k=='koy'){B(0xf2d7a0,0,1.2,0,3,2.4,2.6);m(KG,0xa8432f,g,0,3.2,0,2.4,1.7,2.1).rotation.y=Math.PI/4;B(0x5a3218,0,.7,1.3,.8,1.4,.15)}
@@ -432,7 +458,7 @@ setInterval(()=>{const P_=S.alan.filter(p=>p&&kal(p.t));if(P_.length&&Math.rando
 const a=S.hay[Math.random()*S.hay.length|0];if(a&&Math.random()<.05)a.h=1;
 if(S.tez&&S.tez.n>0){S.tez.n--;S.para+=Math.round(U[S.tez.k][2]*1.5)}},5000);
 let secT=null,nokta=null;
-tik(m(BG,0xb9a36a,sc,7.5,.04,-4.5,9,.06,6),()=>win='kumes');tik(m(BG,0xa8905c,sc,6.75,.04,3.5,7.5,.06,6),()=>win='ahir');
+tik(m(BG,0xb9a36a,sc,7.5,.04,-4.5,11,.06,10),()=>win='kumes');tik(m(BG,0xa8905c,sc,6.75,.04,3.5,11,.06,10),()=>win='ahir');
 tik(sc.children.find(o=>o.position.x==-12&&o.position.z==-11),()=>win='odul');tik(deg,()=>win='atolye');bina(-20,-13,4,3,0xbfd8e8,0x7a3b8a,()=>win='komsu');
 tik(trak,()=>{win='traktor'});
 let is_=[];const TS=()=>S.ts_||0;
@@ -445,7 +471,16 @@ const cimenAdet=mobil?420:900,cimen=new THREE.InstancedMesh(new THREE.ConeGeomet
 mat(0x72b83f).map=doku('cim',30);
 // Ufukta yumuşak tepeler, çitler ve taşlı patikalar: sahneye ölçek ve derinlik verir.
 const tepeMat=[0x6f9f50,0x7eaa58,0x5f8c49].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:1}));
-for(let i=0;i<13;i++){const a=i/13*Math.PI*2,r=47+(i%3)*3,o=new THREE.Mesh(new THREE.SphereGeometry(1,20,12),tepeMat[i%3]);o.position.set(Math.cos(a)*r,-1.7,Math.sin(a)*r);o.scale.set(13+(i%4)*2,5+(i%3),10+(i%2)*3);o.receiveShadow=true;sc.add(o)}
+for(let i=0;i<13;i++){const a=i/13*Math.PI*2,r=88+(i%3)*4,o=new THREE.Mesh(new THREE.SphereGeometry(1,20,12),tepeMat[i%3]);o.position.set(Math.cos(a)*r,-1.7,Math.sin(a)*r);o.scale.set(13+(i%4)*2,5+(i%3),10+(i%2)*3);o.receiveShadow=true;sc.add(o)}
+// Ana çiftliğe doğal bir gölet ve kıvrımlı dere: yürüyüş alanlarından uzakta.
+const waterMat=new THREE.MeshStandardMaterial({color:0x3b9fbd,roughness:.18,metalness:.08,transparent:true,opacity:.82});
+const pond=new THREE.Mesh(new THREE.CircleGeometry(4.8,48),waterMat);pond.rotation.x=-Math.PI/2;pond.scale.set(1.25,.72,1);pond.position.set(21,.045,-18);sc.add(pond);
+const creek=new THREE.Mesh(new THREE.PlaneGeometry(15,2.1),waterMat);creek.rotation.x=-Math.PI/2;creek.rotation.z=-.28;creek.position.set(12,.04,-13);sc.add(creek);
+for(let i=0;i<22;i++){const a=i/22*Math.PI*2,r=5.2+(i%3)*.28;const stone=new THREE.Mesh(new THREE.DodecahedronGeometry(.25+(i%4)*.09,0),new THREE.MeshStandardMaterial({color:0x89877b,roughness:1}));stone.position.set(21+Math.cos(a)*r,.18,-18+Math.sin(a)*r*.72);stone.scale.y=.65;sc.add(stone)}
+const reedMat=mat(0x648d38);
+for(let i=0;i<18;i++){const x=21+Math.cos(i*2.4)*5.1,z=-18+Math.sin(i*2.4)*3.8;const reed=m(CG,0x547c32,sc,x,.45,z,.07,.9,.07);reed.rotation.z=(i%3-1)*.2}
+const farmPier=grup(20,-18);m(BG,0x8b5a32,farmPier,0,.22,4.7,2.6,.24,3.5);for(const x of[-1,1])for(let z=3.4;z<=6;z+=1.2)m(CG,0x704522,farmPier,x,.55,z,.1,.8,.1);
+tik(farmPier,()=>{if(!S.farmFish||Date.now()>S.farmFish){ekle('balik',1+Math.random()*2|0);S.farmFish=Date.now()+15000;toast('🎣 Göletten balık tuttun')}else toast('🐟 Balıklar birazdan yeniden gelir')});
 const tasMat=new THREE.MeshStandardMaterial({color:0x8d8878,roughness:1});
 for(let i=0;i<18;i++){const a=i*2.399,r=20+(i%9)*1.7,o=new THREE.Mesh(new THREE.DodecahedronGeometry(.25+(i%4)*.09,0),tasMat);o.position.set(Math.cos(a)*r,.12,Math.sin(a)*r);o.scale.y=.55;o.rotation.set(i*.3,i,0);sc.add(o)}
 // Bahçe çitleri: ayrı ahşap direk ve yatay kirişlerden oluşur.
@@ -538,7 +573,7 @@ const toh=surus?btn('sur','🚜 Sürüşü bitir'):!insa?'':insa=='agac'?btn('on
 let w='';
 if(win=='depo')w=Object.keys(U).filter(stok).map(k=>{const n=Math.min(adet[k]||1,stok(k));return row(`${U[k][1]} × ${stok(k)}`,btn('m:'+k,'−')+` ${n} `+btn('p:'+k,'+')+btn('mx:'+k,'Tümü')+btn('s:'+k,`Sat ${n*fiyat(k)}💰`))}).join('')||'Depo boş.';
 if(win=='yapi')w=Object.entries(Y).map(([k,v])=>row(v[0],btn('y:'+k,v[1]+'💰',S.para<v[1]))).join('')+row('Son kurulanı geri al (tam iade)',btn('geri','↩️ Geri al',!S.yapi.length));
-if(win=='ayar')w=row('Ses düzeyi '+A.ses,btn('o:ses:-1','−')+btn('o:ses:1','+'))+row('Kaydırma hızı '+A.hiz,btn('o:hiz:-1','−')+btn('o:hiz:1','+'))+[['efekt','Ses efektleri'],['muzik','Müzik'],['don','İki parmakla döndürme'],['golge','Gölgeler']].map(([k,t])=>row(t,btn('o:'+k,A[k]?'Açık':'Kapalı',0,A[k]))).join('')+[['mev','Mevsim',['İlkbahar','Yaz','Sonbahar','Kış']],['vakit','Vakit',['Gündüz','Akşam','Gece']],['hava','Hava',['Açık','Yağışlı']]].map(([q,t,l])=>row(t,l.map((v,i)=>btn('sec:'+q+':'+i,v,0,A[q]==i)).join(''))).join('')+row('💾 Otomatik kayıt','Cihazda etkin')+row('📦 Kayıt yedeği',btn('yedek','Dışa aktar / geri yükle'))+row('Kamera',btn('z:-6','Yakınlaş')+btn('z:6','Uzaklaş')+btn('merkez','Ortala'));
+if(win=='ayar')w=row('Ses düzeyi '+A.ses,btn('o:ses:-1','−')+btn('o:ses:1','+'))+row('Kaydırma hızı '+A.hiz,btn('o:hiz:-1','−')+btn('o:hiz:1','+'))+[['efekt','Ses efektleri'],['muzik','Müzik'],['don','İki parmakla döndürme'],['golge','Gölgeler']].map(([k,t])=>row(t,btn('o:'+k,A[k]?'Açık':'Kapalı',0,A[k]))).join('')+[['mev','Mevsim',['İlkbahar','Yaz','Sonbahar','Kış']],['vakit','Vakit',['Gündüz','Akşam','Gece']],['hava','Hava',['Açık','Yağışlı']]].map(([q,t,l])=>row(t,l.map((v,i)=>btn('sec:'+q+':'+i,v,0,A[q]==i)).join(''))).join('')+row('💾 Otomatik kayıt','Cihazda etkin')+row('📦 Salt okunur kayıt yedeği',btn('yedek','Dışa aktar / geri yükle'))+row('Kamera',btn('z:-6','Yakınlaş')+btn('z:6','Uzaklaş')+btn('merkez','Ortala'));
 if(win=='atolye')w=Object.entries(TR).map(([k,[g,t]])=>row(U[k][1]+' '+Object.entries(g).map(([x,n])=>n+U[x][1]).join('+')+' · '+t+' sn',btn('u:'+k,lvl()<(KILIT[k]||1)?'🔒 Sv '+KILIT[k]:'Üret',lvl()<(KILIT[k]||1)||S.is.length>=3||Object.entries(g).some(([x,n])=>stok(x)<n)))).join('')+S.is.map((j,i)=>row(U[j.k][0],btn('al:'+i,kal(j.t)?kal(j.t)+' sn':'Topla',kal(j.t)))).join('');
 if(win=='odul')w=row(`Bugün 10 ekin biç: ${Math.min(10,S.g.n)}/10`,btn('gunluk',S.g.al?'Alındı':'100💰',S.g.al||S.g.n<10))+BS.map(([k,n,ad])=>row(((S.say[k]||0)>=n?'🏅 ':'🔒 ')+ad,Math.min(n,S.say[k]||0)+'/'+n)).join('');
 if(win=='ekin')w=Object.entries(E).map(([k,e])=>row(`${U[k][1]} ${U[k][0]} · ${e[1]} sn`,btn('t:'+k,lvl()<(KILIT[k]||1)?'🔒 Sv '+KILIT[k]:e[0]+'💰',lvl()<(KILIT[k]||1),S.tohum==k))).join('');
@@ -583,7 +618,7 @@ if(a=='buyuk'){const q=buyuk();S.inv[q.k]-=q.n;S.para+=q.o;S.bn=(S.bn||0)+1;tren
 if(a=='hik'){const h=HK[(S.hik||0)%HK.length];S.inv[h[2]]-=h[3];S.para+=h[4];S.hik=(S.hik||0)+1;say(h[0]+': Sağ ol!');ses.para()}
 if(a=='kom'){S.kg[k]=gunS();S.para+=30;S.gubre=(S.gubre||0)+1;say(k+': 30💰 ve gübre hediye');ses.al()}
 if(a=='fest'){S.inv.domates-=10;S.fg=gunS();const d=1+Math.random()*3|0;S.para+=[500,300,250][d-1];say(`🎪 ${d}. oldun!`);ses.para()}
-if(a=='yedek'){win='';kaydet(true);const d=document.createElement('div');d.style.cssText='position:fixed;inset:5%;z-index:12;background:#fff4d6;border:3px solid #a9662f;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 40px #0009';d.innerHTML='<h2 style="margin:0">💾 Çiftlik kayıt merkezi</h2><p style="margin:0">Oyun otomatik kaydedilir. Ek güvenlik için aşağıdaki kodu kopyalayıp saklayabilir veya dosya olarak indirebilirsin.</p><textarea aria-label="Kayıt yedeği" style="flex:1;min-height:90px;width:100%;box-sizing:border-box;border:2px solid #c99b55;border-radius:10px;padding:8px;font:12px monospace"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button data-save="copy">📋 Kodu kopyala</button><button data-save="download">⬇️ Dosya indir</button><button data-save="restore">♻️ Bu kodu yükle</button><button data-save="close">Kapat</button></div><small>Otomatik kayıt: cihazında. Tarayıcı verilerini temizlersen dosya yedeğini kullan.</small>';document.body.appendChild(d);const t=d.querySelector('textarea');t.value=JSON.stringify({app:'Bereket Çiftliği',version:2,save:S});d.addEventListener('click',async ev=>{const q=ev.target.closest('[data-save]');if(!q)return;const act=q.dataset.save;if(act==='close'){d.remove();return}if(act==='copy'){t.select();try{await navigator.clipboard.writeText(t.value);say('Yedek panoya kopyalandı')}catch(e){say('Metni seçip kopyalayabilirsin')}return}if(act==='download'){const blob=new Blob([t.value],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='bereket-ciftligi-yedek.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return}if(act==='restore'){try{const parsed=JSON.parse(t.value),v=parsed.save||parsed;if(!validSave(v))throw Error('format');if(!confirm('Mevcut çiftlik kaydın bu yedekle değiştirilsin mi?'))return;S=Object.assign({},S,v);localStorage.setItem(SAVE_KEY,JSON.stringify(S));localStorage.setItem(BACKUP_KEY,JSON.stringify(S));location.reload()}catch(e){say('Yedek dosyası geçersiz veya bozuk')}}})}
+if(a=='yedek'){win='';kaydet(true);const d=document.createElement('div');d.style.cssText='position:fixed;inset:5%;z-index:12;background:#fff4d6;border:3px solid #a9662f;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 40px #0009';d.innerHTML='<h2 style="margin:0">💾 Çiftlik kayıt merkezi</h2><p style="margin:0">Oyun bu cihazda otomatik kaydedilir. Aşağıdaki yedek yalnızca dışa aktarma içindir; elle değiştirilmiş kayıtlar oyuna yüklenemez.</p><textarea aria-label="Salt okunur kayıt yedeği" style="flex:1;min-height:90px;width:100%;box-sizing:border-box;border:2px solid #c99b55;border-radius:10px;padding:8px;font:12px monospace"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button data-save="copy">📋 Kodu kopyala</button><button data-save="download">⬇️ Dosya indir</button><button data-save="close">Kapat</button></div><small>Otomatik kayıt: cihazında. Tarayıcı verilerini temizlersen bu dosya kişisel arşivin olarak kalır. Güvenli bulut kayıt için sunucu hesabı gerekir.</small>';document.body.appendChild(d);const t=d.querySelector('textarea');t.value=JSON.stringify({app:'Bereket Çiftliği',version:2,save:S});d.addEventListener('click',async ev=>{const q=ev.target.closest('[data-save]');if(!q)return;const act=q.dataset.save;if(act==='close'){d.remove();return}if(act==='copy'){t.select();try{await navigator.clipboard.writeText(t.value);say('Yedek panoya kopyalandı')}catch(e){say('Metni seçip kopyalayabilirsin')}return}if(act==='download'){const blob=new Blob([t.value],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='bereket-ciftligi-yedek.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return}})}
 
 if(a=='yuk'){if(k=='amb'){S.para-=500*((S.amb||0)+1);S.amb=(S.amb||0)+1}else{S.para-=300*((S.bar[k]||0)+1);S.bar[k]=(S.bar[k]||0)+1}ses.para();giydir()}
 if(a=='oz'){S.oz[k]=(S.oz[k]+1)%5;giydir()}
@@ -619,7 +654,7 @@ if(kam.userData.git){const q=(now()-kam.userData.git)/8000;kam.position.x=9+Math
 tarla.forEach((o,i)=>{if(Math.hypot(o.g.position.x-trak.position.x,o.g.position.z-trak.position.z)<1.8){const p=S.alan[i];if(!p)(S.sur=S.sur||{})[i]=1;else if(!kal(p.t))islem(i,'bic')}})}}
 if(tren.userData.git){tren.position.x+=.25;if(tren.position.x>55){tren.userData.git=0;tren.position.x=-45}}tren.visible=!!tren.userData.git;
 gemi.position.x=15+Math.sin(t*.4)*2;
-const dx=git.x-ciftci.position.x,dz=git.z+1.8-ciftci.position.z,u=Math.hypot(dx,dz);if(u>.2){let nx=ciftci.position.x+dx/u*.12,nz=ciftci.position.z+dz/u*.12;const fenceHit=(S.yapi||[]).some(y=>y.k==='cit'&&Math.hypot(nx-y.x,nz-y.z)<1.05);if(!fenceHit){/* Kuzey Vadisi köprüsünün korkulukları geçişi yanlardan sınırlar. */if(nx>36.7&&nx<39.3&&nz>-.5&&nz<5.8)nx=Math.max(37.2,Math.min(38.8,nx));ciftci.position.x=nx;ciftci.position.z=nz;ciftci.rotation.y=Math.atan2(dx,dz);ciftci.position.y=Math.abs(Math.sin(t*10))*.15}else ciftci.position.y=0}
+const dx=git.x-ciftci.position.x,dz=git.z+1.8-ciftci.position.z,u=Math.hypot(dx,dz);if(u>.2){const roadNear=(S.yapi||[]).some(y=>y.k==='yol'&&Math.hypot(ciftci.position.x-y.x,ciftci.position.z-y.z)<1.7);const step=roadNear?.2:.12;let nx=ciftci.position.x+dx/u*step,nz=ciftci.position.z+dz/u*step;const fenceHit=(S.yapi||[]).some(y=>(y.k==='cit'||y.k==='korkuluk')&&Math.hypot(nx-y.x,nz-y.z)<(y.k==='cit'?1.05:1.15));if(!fenceHit){/* Kuzey Vadisi köprüsünün korkulukları geçişi yanlardan sınırlar. */if(nx>36.7&&nx<39.3&&nz>-.5&&nz<5.8)nx=Math.max(37.2,Math.min(38.8,nx));ciftci.position.x=nx;ciftci.position.z=nz;ciftci.rotation.y=Math.atan2(dx,dz);ciftci.position.y=Math.abs(Math.sin(t*10))*.15}else ciftci.position.y=0}
 kopek.position.set(ciftci.position.x+1.5,0,ciftci.position.z+1+Math.sin(t*2)*.3);kedi.position.set(-7+Math.sin(t*.3)*3,0,-8);kedi.rotation.y=Math.cos(t*.3)>0?0:Math.PI;const raceActive=at.userData.kos&&now()-at.userData.kos<12000,horseSpeed=raceActive?2.6:.38,horseA=t*horseSpeed;at.position.set(-20+Math.cos(horseA)*5.2,Math.abs(Math.sin(t*(raceActive?18:5)))*(raceActive?.34:.06),-6+Math.sin(horseA)*3.7);at.rotation.y=-Math.atan2(Math.cos(horseA)*3.7,Math.sin(horseA)*5.2)-Math.PI/2;
 const gece=[0,.4,.8][A.vakit];gok.intensity=.7-gece*.45;gun.intensity=.9-gece*.8;gun.castShadow=!!A.golge;sc.background.set(yagis()?0x8ea4b5:0x9fd4ff).multiplyScalar(1-gece*.75);sc.fog.color.copy(sc.background);
 
@@ -649,7 +684,13 @@ setInterval(ui,400);ui();say('Tarlaya, ağıla, binaya ya da boş çimene dokun 
   const river=new THREE.Mesh(new THREE.PlaneGeometry(46,7),new THREE.MeshStandardMaterial({color:0x329bd0,roughness:.22,metalness:.12,transparent:true,opacity:.88}));river.rotation.x=-Math.PI/2;
 river.position.set(38,.035,3);region.add(river);
   const bridge=grup(0,0,region);for(const x of[-1.1,1.1])m(BG,0x8b5a32,bridge,x,.45,3,1.1,.22,7);for(const z of[-.1,1,2.1,3.2,4.3,5.4])m(BG,0xb57c45,bridge,0,.62,z,2.5,.18,.48);
-  const pier=grup(0,0,region);m(BG,0x936238,pier,0,.3,-1.1,3,.3,1.4);for(const x of[-1.3,1.3])m(BG,0x79502b,pier,x,.65,-1.1,.15,1.3,.15);tik(pier,()=>{if(!S.balikZaman||Date.now()>S.balikZaman){ekle('balik',1+Math.random()*2|0);S.balikZaman=Date.now()+12000;S.say.balik=(S.say.balik||0)+1;degisiklik()}else toast('🎣 Balıkların yeniden gelmesini bekle')});
+  tik(bridge,()=>{
+ const onNorth=ciftci.position.z<2;
+ ciftci.position.set(38,0,onNorth?8:-3);
+ hx=38;hz=onNorth?8:-3;git={x:38,z:hz};
+ toast('🌉 Köprüden güvenle geçtin');degisiklik();
+});
+const pier=grup(0,0,region);m(BG,0x936238,pier,0,.3,-1.1,3,.3,1.4);for(const x of[-1.3,1.3])m(BG,0x79502b,pier,x,.65,-1.1,.15,1.3,.15);tik(pier,()=>{if(!S.balikZaman||Date.now()>S.balikZaman){ekle('balik',1+Math.random()*2|0);S.balikZaman=Date.now()+12000;S.say.balik=(S.say.balik||0)+1;degisiklik()}else toast('🎣 Balıkların yeniden gelmesini bekle')});
   const villager=grup(11,0,region);m(SG,0xffd0a8,villager,0,1.7,0,.42,.45,.42);m(BG,0x3973a8,villager,0,1,0,.65,.8,.42);m(KG,0xd9b76a,villager,0,2.2,0,.55,.35,.55);tik(villager,()=>{win='komsu';toast('Köy sakini: Pazara hoş geldin!');ui()});
 
   // Kıyı taşları
@@ -692,6 +733,28 @@ river.position.set(38,.035,3);region.add(river);
   if(lvl()>=4){S.kuzey=1;S.arazi=true;}
   region.visible=!!S.kuzey;meadow.visible=true;
   const oldUi=ui;ui=function(){oldUi();const lv=lvl(),need=40*(2*lv-1),xpNow=S.xp-40*(lv-1)**2;document.getElementById('bf-level').textContent=lv;document.getElementById('bf-xptext').textContent=S.xp+' XP';document.getElementById('bf-xpbar').style.width=Math.max(0,Math.min(100,xpNow/need*100))+'%';document.getElementById('bf-money').textContent=S.para;document.getElementById('bf-harvest').textContent=Math.min(5,S.say.hasat||0)+' / 5';document.getElementById('bf-feed').textContent=Math.min(2,S.say.besle||0)+' / 2';document.getElementById('bf-wood').textContent=Math.min(3,S.inv.odun||0)+' / 3';document.getElementById('bf-region').textContent=S.kuzey?'Kuzey Vadisi · Açık':'Kuzey Vadisi · Seviye 4';};
+  // Görev durumları günlük olarak saklanır; tamamlanan görevler yeşil görünür ve ödül bir kez verilir.
+  const taskDate=()=>new Date().toDateString();
+  const taskDefs=[['harvest','🌾 Ekin hasat et',()=>S.dailyProgress?.hasat||0,5,'para',75],['feed','🐔 Hayvanları besle',()=>S.dailyProgress?.besle||0,2,'xp',35],['wood','🪵 Odun topla',()=>S.dailyProgress?.odun||0,3,'para',45]];
+  function refreshTasks(){
+   S.dailyTasks=S.dailyTasks||{date:taskDate(),claimed:{}};
+   if(S.dailyTasks.date!==taskDate())S.dailyTasks={date:taskDate(),claimed:{}};
+   S.dailyProgress=S.dailyProgress||{date:taskDate(),hasat:0,besle:0,odun:0};if(S.dailyProgress.date!==taskDate())S.dailyProgress={date:taskDate(),hasat:0,besle:0,odun:0};
+   taskDefs.forEach(([id,label,get,target,reward,value])=>{
+    const node=document.getElementById('bf-'+id);if(!node)return;
+    const count=Math.min(target,get()),done=count>=target;
+    node.textContent=count+' / '+target+(done?' ✓':'');
+    const row=node.closest('.task');if(row){row.classList.toggle('complete',done);row.title=done?'Görev tamamlandı':'Görev devam ediyor'}
+    if(done&&!S.dailyTasks.claimed[id]){
+     S.dailyTasks.claimed[id]=true;
+     if(reward==='para')S.para+=value;else S.xp+=value;
+     toast('🎉 '+label+' tamamlandı! '+(reward==='para'?'+'+value+' 🪙':'+'+value+' XP'));
+     degisiklik();
+    }
+   });
+  }
+  setInterval(refreshTasks,650);
+
   // Kamerayı daha izometrik bir başlangıç açısına al; mevcut iki parmak kamera kontrolü korunur.
   aci=.72;uz=34;hx=-5;hz=4;
   // Dokunarak yürüme modu: boş zemine dokunulduğunda çiftçi hedefe ilerler.
